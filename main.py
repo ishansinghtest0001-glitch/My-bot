@@ -1,3 +1,4 @@
+print("BUILD-2 loaded", flush=True)
 """Entry point:  python main.py"""
 import asyncio
 import logging
