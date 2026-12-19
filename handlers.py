@@ -411,7 +411,12 @@ async def on_toggle(cb: CallbackQuery, app: App):
         results = await run_many(app, accs, lambda a: send_one(app, a, p.chat_ref, p.text, p.reply_to))
         lines = [f"<b>{esc(p.text)}</b>"]
         for acc, ok, exc in results:
-            lines.append(f"✅ {esc(acc.label)}" if exc is None else f"❌ {esc(acc.label)}: {esc(describe_error(exc))}")
+            if exc is not None:
+                lines.append(f"❌ {esc(acc.label)}: {esc(describe_error(exc))}")
+            elif p.kind == "gift" and ok:
+                lines.append(f"✅ {esc(acc.label)} · {esc(ok.split(' · ', 1)[-1])}")
+            else:
+                lines.append(f"✅ {esc(acc.label)}")
         await _edit_or_send(cb.message, "\n".join(lines))
         return
 
